@@ -1,0 +1,37 @@
+# Dependencies and builds
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Network captures: never commit real traffic.
+# To add a vetted public or lab sample, use: git add -f samples/<file>
+*.pcap
+*.pcapng
+*.cap
+*.har
+captures/
+
+# Logs and OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local tool config
+.claude/
