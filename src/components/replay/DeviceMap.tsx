@@ -60,15 +60,18 @@ export function DeviceMap({ capture, analysis, time, speed, focused }: Props) {
         const attacker = analysis.attackers.has(d.id);
         const big = d.kind !== "host";
         const lit = attacker || involved.has(d.id);
+        // Labels on the right half point left, so they never run off a narrow screen.
+        const flip = p.x > VIEW.width * 0.6;
         return (
           <g key={d.id}>
             {attacker && <circle cx={p.x} cy={p.y} r={14} fill="none" stroke="var(--color-alert)" strokeWidth={1.5} className="attacker-pulse" />}
             <circle cx={p.x} cy={p.y} r={attacker ? 10 : big ? 8 : 5}
               fill={attacker ? "var(--color-alert)" : lit ? "white" : "var(--color-text)"} opacity={attacker || lit || big ? 1 : 0.7} />
-            <text x={p.x + (attacker ? 18 : 12)} y={p.y + 4}
-              className={`font-mono ${attacker ? "text-[15px] font-semibold" : big ? "text-[13px] uppercase tracking-[0.15em]" : "text-[11px]"}`}
+            <text x={attacker ? p.x : flip ? p.x - 12 : p.x + 12} y={attacker ? p.y + 40 : p.y + 4}
+              textAnchor={attacker ? "middle" : flip ? "end" : "start"}
+              className={`font-mono ${attacker ? "text-[26px] font-semibold lg:text-[15px]" : big ? "text-[22px] uppercase tracking-[0.15em] lg:text-[13px]" : "text-[20px] lg:text-[11px]"}`}
               fill={attacker ? "var(--color-alert)" : "var(--color-text)"} opacity={attacker || lit || big ? 1 : 0.6}>
-              {attacker ? `${d.label}  attacker` : d.kind === "internet" ? "Internet" : d.kind === "broadcast" ? "Broadcast" : d.label}
+              {attacker ? `${d.label} attacker` : d.kind === "internet" ? "Internet" : d.kind === "broadcast" ? "Broadcast" : d.label}
             </text>
           </g>
         );

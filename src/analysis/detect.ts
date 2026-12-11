@@ -2,8 +2,8 @@ import type { Frame } from "../capture/types.ts";
 import { TCP } from "../capture/types.ts";
 import type { Finding } from "./types.ts";
 import { nodeFor } from "./devices.ts";
+import { isLoginPort, serviceName } from "./serviceLookup.ts";
 
-const AUTH_PORTS: Record<number, string> = { 21: "FTP", 22: "SSH", 23: "Telnet", 445: "SMB", 3389: "RDP", 5900: "VNC" };
 const LIMIT = 400;
 
 const isSynOnly = (f: Frame) => f.proto === "TCP" && (f.tcpFlags! & TCP.SYN) !== 0 && (f.tcpFlags! & TCP.ACK) === 0;
@@ -56,10 +56,10 @@ function hostSweeps(frames: Frame[]): Finding[] {
 
 /** Many fresh connections to a login service. */
 function bruteForce(frames: Frame[]): Finding[] {
-  const groups = group(frames, (f) => (isSynOnly(f) && AUTH_PORTS[f.dport!] ? `${f.src}>${f.dst}>${f.dport}` : null), (f) => f.sport!);
+  const groups = group(frames, (f) => (isSynOnly(f) && isLoginPort(f.dport) ? `${f.src}>${f.dst}>${f.dport}` : null), (f) => f.sport!);
   return [...groups].filter(([, b]) => b.values.size >= 15).map(([key, b]) => {
     const [src, dst, port] = key.split(">");
-    const service = AUTH_PORTS[Number(port)];
+    const service = serviceName(Number(port))!;
     return finding("brute-force", `${service} brute force`, `${src} opened ${b.values.size} ${service} sessions to ${dst}.`, nodeFor(src), [nodeFor(dst)], b.frames);
   });
 }

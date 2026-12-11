@@ -31,14 +31,14 @@ export function Timeline({ capture, findings, playback }: Props) {
   const pct = (t: number) => `${(t / duration) * 100}%`;
 
   return (
-    <div className="absolute inset-x-0 bottom-0 h-36">
-      <div className="flex items-baseline gap-6 px-10 pb-3">
+    <div className="relative order-3 mt-2 h-40 lg:absolute lg:inset-x-0 lg:bottom-0 lg:mt-0 lg:h-36">
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 px-5 pb-3 lg:px-10">
         <button onClick={toggle} className="w-24 text-left text-2xl font-semibold tracking-tight hover:text-alert">
           {playing ? "Pause" : "Play"}
         </button>
         <span className="font-mono text-2xl tabular-nums">{clock(time)}</span>
         <span className="font-mono text-sm opacity-40">/ {clock(duration)}</span>
-        <div className="ml-auto flex gap-4">
+        <div className="flex gap-4 lg:ml-auto">
           <button onClick={() => setTime(Math.max(0, time - 5))} className="label hover:opacity-100">−5s</button>
           <button onClick={() => setTime(Math.min(duration, time + 5))} className="label hover:opacity-100">+5s</button>
           {SPEEDS.map((s) => (
@@ -47,8 +47,8 @@ export function Timeline({ capture, findings, playback }: Props) {
         </div>
       </div>
 
-      <div className="relative h-[calc(100%-3.5rem)]">
-        <div className="absolute inset-0 flex items-end gap-[2px]">
+      <div className="relative h-[calc(100%-5rem)] lg:h-[calc(100%-3.5rem)]">
+        <div className="absolute inset-0 flex items-end lg:gap-[2px]">
           {bins.map((h, i) => {
             const t = ((i + 0.5) / BINS) * duration;
             const past = t <= time;
@@ -63,7 +63,7 @@ export function Timeline({ capture, findings, playback }: Props) {
           })}
         </div>
         {findings.map((f, n) => (
-          <div key={f.id} className="label pointer-events-none absolute whitespace-nowrap text-alert !opacity-80"
+          <div key={f.id} className="label pointer-events-none absolute hidden whitespace-nowrap text-alert !opacity-80 lg:block"
             style={{ left: pct(f.start), top: n % 2 ? 14 : -2 }}>
             {f.title}
           </div>
