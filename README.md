@@ -4,6 +4,8 @@ Drop in a network capture and watch the attack happen again: every device, every
 
 Built for HACKRISE'26.
 
+**Try it:** https://attack-replay.vercel.app (tap "Replay the lab attack")
+
 ## What it does
 
 - Reads .pcap and .pcapng in the browser. Nothing is uploaded.
